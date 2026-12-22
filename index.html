@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La rivoluzione silenziosa · legale, nonviolenta, fatta da tutti</title>
+<meta name="description" content="Il progetto in una pagina: l’idea in tre frasi, come si comincia in cinque persone o con un GAS, l’app Terra Libera, il Diario, il libro gratis, i video, il volantino e le dodici leggi.">
+<meta name="theme-color" content="#2B1D16">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://larivoluzionesilenziosa.github.io/progetto/">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="La rivoluzione silenziosa">
+<meta property="og:title" content="La rivoluzione silenziosa">
+<meta property="og:description" content="Legale. Nonviolenta. Fatta da tutti, un gesto alla volta. Come si comincia, gli strumenti gratuiti, il libro, i video, il volantino.">
+<meta property="og:url" content="https://larivoluzionesilenziosa.github.io/progetto/">
+<meta property="og:image" content="https://larivoluzionesilenziosa.github.io/progetto/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La talpa della Rivoluzione silenziosa sbuca fra i germogli; sotto terra una galleria collega i nuclei.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lexend-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Il sito del progetto, con colori e caratteri dell'app Terra Libera.
+   L'idea della pagina: la galleria della talpa. Parte dalla scena in alto, passa sotto terra fra le tre frasi,
+   e torna nei due modi di cominciare, che sono due ingressi della stessa galleria.
+   Niente cookie, niente statistiche, niente moduli: tutto quello che serve sta in questa cartella. */
+@font-face{font-family:Anton;src:url(anton-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lex;font-weight:400;src:url(lexend-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lex;font-weight:700;src:url(lexend-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#F7F4EE;--card:#fff;--ink:#2B1D16;--ink2:#5F4B40;--line:#E5DBCF;--earth:#6E4B37;--earth2:#4F3628;--tunnel:#3B281D;--sky1:#E8F4E7;--sky2:#D5EAD3;--green:#23743C;--gold:#E2B33C;--link:#7A4416;--top:#2B1D16;--topink:#F7F1E8;--num:#6E4B37;--binario:#3B281D;
+ --verde:#2E7A44;--verde2:#1F5F31;--sotto:#5A3D2D;--chiaro:#FBF5EC}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17110D;--card:#221914;--ink:#F3EADF;--ink2:#CDBBAA;--line:#3A2C23;--earth:#7A5640;--earth2:#5C3F2F;--sky1:#1E2B1E;--sky2:#283A27;--green:#76D08F;--link:#F0B985;--top:#0F0A07;--num:#E2B33C;--binario:#4A3426}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(226,179,60,.35)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lex,Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,8.4vw,46px)}
+h3{font-size:clamp(23px,6vw,27px)}
+p{margin:.6em 0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+.largo{width:100%;max-width:1112px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.salta{position:absolute;left:12px;top:-60px;z-index:30;background:var(--gold);color:#2B1D16;padding:10px 16px;border-radius:0 0 12px 12px}
+.salta:focus{top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.piccolo{font-size:15px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--earth);background:var(--earth);color:#fff;font:700 16px/1.25 Lex,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.verde{background:var(--verde);border-color:var(--verde)}
+.btn.vuoto{background:transparent;border-color:var(--ink2);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+
+/* barra in alto */
+.top{position:sticky;top:0;z-index:20;background:var(--top);color:var(--topink);padding-top:env(safe-area-inset-top)}
+.top .largo{height:56px;display:flex;align-items:center;gap:8px}
+.marchio{flex:1;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:400 21px/1.2 Anton,Impact,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.marchio img{width:34px;height:34px;flex:none}
+.apri{min-height:44px;padding:0 10px;margin-right:-10px;border:0;border-radius:10px;background:none;color:inherit;font:700 15px/1 Lex,system-ui,sans-serif;cursor:pointer}
+@media (max-width:359px){.marchio{font-size:18px;gap:8px}}
+.menu a{color:inherit;text-decoration:none}
+@media (max-width:1019px){
+ .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--top);padding:0 16px 14px;box-shadow:0 18px 30px rgba(20,12,8,.35)}
+ .menu.aperto{display:block}
+ .menu a{display:flex;align-items:center;min-height:50px;border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (min-width:1020px){
+ .apri,.menu .solo-tel{display:none}
+ .menu{display:flex;margin-right:-10px}
+ .menu a{padding:10px;border-radius:10px;font-size:15px}
+ .menu a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+/* scena in alto */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.hero .testo{position:relative;z-index:1;padding-top:26px}
+.hero h1{font-size:clamp(45px,13.4vw,84px);line-height:1.03}
+.hero .motto{font-weight:700;font-size:clamp(17px,4.6vw,21px);line-height:1.35;color:var(--ink2);margin:.6em 0 0}
+.hero .motto span{display:inline-block}
+.hero .btns{margin-top:20px}
+@media (max-width:479px){.hero .btn{flex:1 1 100%}}
+.hero .btn.vuoto{background:var(--card);border-color:var(--card)}
+.scena{display:block;width:100%;margin-bottom:-1px}
+.scena.tel{height:clamp(230px,62vw,320px);margin-top:-14px}
+.scena.pc{display:none}
+.pozzo{position:absolute;left:0;right:0;bottom:0;height:clamp(46px,13.6vw,104px);pointer-events:none}
+.pozzo i{display:block;width:12px;height:100%;margin-left:15px;background:var(--tunnel)}
+@media (min-width:760px){
+ .hero{min-height:540px}
+ .hero .testo{padding-top:52px}
+ .hero h1{white-space:nowrap;font-size:min(84px,9.2vw)}
+ .scena.tel{display:none}
+ .scena.pc{display:block;position:absolute;left:0;bottom:0;height:430px}
+ .pozzo{height:94px}
+}
+@media (min-width:760px) and (max-width:1019px){.scena.pc{left:-260px;width:calc(100% + 260px)}}
+
+/* sotto terra: l'idea */
+.idea{background:var(--sotto);color:var(--chiaro);padding:0 0 clamp(44px,9vw,76px)}
+.idea .largo{position:relative}
+.idea h2{padding:clamp(30px,6vw,52px) 0 0 58px;position:relative}
+.idea h2::before{content:"";position:absolute;left:15px;top:0;bottom:-1px;width:12px;background:var(--tunnel)}
+.frasi li{position:relative;padding:24px 0 0 58px;font-size:clamp(20px,5.3vw,26px);line-height:1.5}
+.frasi li::before{content:"";position:absolute;left:15px;top:0;bottom:-1px;width:12px;background:var(--tunnel)}
+.frasi li:last-child::before{bottom:auto;height:46px}
+.frasi li::after{content:"";position:absolute;left:0;top:26px;width:42px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 6px,transparent 6.6px) var(--tunnel)}
+.frasi p{margin:0;max-width:31em}
+.idea .patto{margin:34px 0 0 58px;max-width:44em;padding-top:20px;border-top:1px solid rgba(251,245,236,.28)}
+.idea .patto p{margin:0 0 .6em}
+.idea a{color:var(--chiaro);text-underline-offset:4px}
+
+/* sezioni sul terreno chiaro */
+.sez{padding:clamp(48px,10vw,88px) 0 0}
+.intro{max-width:42em;font-size:clamp(17px,4.6vw,19px)}
+
+/* come si comincia: due ingressi, una galleria */
+.vie{display:grid;gap:40px;margin-top:30px}
+.via{display:flex;flex-direction:column}
+.via>p{margin:.5em 0 22px}
+.passi{counter-reset:p;flex:1;display:flex;flex-direction:column}
+.passi li{counter-increment:p;position:relative;padding:4px 0 26px 62px}
+.passi li:last-child{flex:1}
+.passi li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:12px;background:var(--binario)}
+.passi li:first-child::before{top:14px}
+.passi li::after{content:counter(p);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--binario);color:var(--gold);display:grid;place-items:center;font:400 21px/1 Anton,Impact,sans-serif}
+.passi b{display:block;font-size:18px;line-height:1.35}
+.passi p{margin:.15em 0 0}
+.camera{position:relative;padding:2px 0 0 62px}
+.camera::before{content:"";position:absolute;left:15px;top:0;height:22px;width:12px;background:var(--binario)}
+.camera::after{content:"";position:absolute;left:-4px;top:6px;width:50px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 8px,transparent 8.6px) var(--binario)}
+.camera h3{padding-top:6px}
+.curva{display:none}
+.regole{margin-top:34px;padding:18px 20px;border-radius:16px;background:var(--sky1);max-width:none}
+.regole p{margin:0;max-width:52em}
+.regole p+p{margin-top:.5em}
+@media (max-width:759px){.via:first-child .passi li:last-child{padding-bottom:0}.via:first-child .passi li:last-child::before{bottom:auto;height:20px}}
+@media (min-width:760px){
+ .vie{grid-template-columns:1fr 1fr;gap:48px;margin-top:38px}
+ .incontro{position:relative;padding-top:52px}
+ .curva{display:block;position:absolute;left:15px;top:0;width:calc(50% + 24px + 12px);height:78px;border:solid var(--binario);border-width:0 0 12px 12px;border-bottom-left-radius:56px}
+ .camera{margin-left:calc(50% + 24px)}
+ .camera::before{top:-52px;height:74px}
+}
+
+/* gli strumenti */
+.porte{display:grid;gap:12px;margin-top:26px}
+.porta{display:grid;grid-template-columns:36px 1fr;gap:4px 14px;align-content:start;padding:18px 18px 24px;border-radius:18px;background:var(--earth);box-shadow:inset 0 -6px 0 var(--earth2);color:var(--chiaro);text-decoration:none}
+.porta.verde{background:var(--verde);box-shadow:inset 0 -6px 0 var(--verde2)}
+.porta svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-row:1}
+.porta h3{align-self:center;font-size:25px}
+.porta p{grid-column:2;margin:.3em 0 0;font-size:16px;line-height:1.5}
+.porta .che{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.porta.attesa{background:none;box-shadow:none;border:2px dashed var(--ink2);color:var(--ink)}
+.porta.attesa .che{text-decoration:none;color:var(--ink2)}
+@media (min-width:900px){.porte{grid-template-columns:repeat(3,1fr);gap:18px}.porta{grid-template-rows:auto 1fr auto}}
+
+/* libro, video, volantino */
+.cose{display:grid;gap:36px;margin-top:28px}
+.foglio{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:6px 18px;align-items:start}
+.foglio>a{grid-row:1/4}
+.foglio img{display:block;width:100%;border:1px solid var(--line);border-radius:6px}
+.foglio p{margin:.4em 0 0}
+.foglio .btns{margin-top:12px}
+.video{display:grid;gap:18px}
+.video a{display:block;color:inherit;text-decoration:none}
+.video .quadro{position:relative;display:block}
+.video img{display:block;width:100%;aspect-ratio:16/9;border-radius:12px}
+.video .guarda{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 13px;border-radius:999px;background:#2B1D16;color:#fff;font-size:15px;line-height:1.35}
+.video .guarda::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--gold)}
+.video b{display:block;margin-top:8px;line-height:1.35;text-decoration:underline;text-underline-offset:4px}
+.gruppo h3{margin-bottom:12px}
+@media (max-width:379px){.video .guarda{left:8px;bottom:8px;padding:4px 11px 4px 10px;font-size:14px}}
+@media (min-width:560px) and (max-width:899px){.video{grid-template-columns:1fr 1fr}.video p{grid-column:1/3}}
+@media (min-width:900px){
+ .cose{grid-template-columns:1fr 1.45fr 1fr;gap:44px}
+ .foglio{display:block}
+ .foglio .btns{margin-top:16px}
+ .foglio p{margin-top:.9em}
+ .foglio>a{display:block}
+}
+
+/* le dodici leggi */
+.leggi{counter-reset:l;display:grid;column-gap:44px;margin-top:24px}
+.leggi li{counter-increment:l;display:grid;grid-template-columns:50px 1fr;align-content:start;padding:16px 0;border-top:1px solid var(--line)}
+.leggi li::before{content:counter(l);grid-row:1/3;font:400 34px/1 Anton,Impact,sans-serif;color:var(--num)}
+.leggi h3{font-size:22px}
+.leggi p{margin:.3em 0 0;font-size:16px;line-height:1.5}
+@media (min-width:700px){.leggi{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.leggi{grid-template-columns:1fr 1fr 1fr}}
+.dopo{margin-top:22px;max-width:46em}
+
+/* a che punto siamo */
+.punto{margin-top:clamp(48px,10vw,88px);padding:clamp(40px,8vw,68px) 0;background:linear-gradient(var(--sky1),var(--sky2))}
+.stato{display:grid;gap:26px;margin-top:26px}
+.stato p{margin:.5em 0 0}
+@media (min-width:900px){.stato{grid-template-columns:1.25fr 1fr 1fr;gap:44px}}
+
+/* contatti */
+.contatti{display:grid;gap:26px;margin-top:26px}
+.contatti p{margin:.4em 0 0}
+.contatti .ind{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+@media (min-width:760px){.contatti{grid-template-columns:1.25fr 1fr 1fr;gap:44px}}
+
+/* fondo */
+.fondo{margin-top:clamp(56px,11vw,96px)}
+.fondo svg{display:block;width:100%;height:96px;margin-bottom:-1px}
+.fondo .giu{background:var(--sotto);color:var(--chiaro);padding:22px 0 calc(34px + env(safe-area-inset-bottom))}
+.fondo .chiusa{font:400 clamp(25px,6.6vw,38px)/1.15 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0 0 22px;text-wrap:balance}
+.fondo .note{display:grid;gap:12px;font-size:15px;line-height:1.55;color:#EADDCD}
+.fondo .note p{margin:0}
+.fondo a{color:var(--chiaro)}
+@media (min-width:900px){.fondo .note{grid-template-columns:1fr 1fr;gap:12px 44px}}
+</style>
+</head>
+<body>
+<a class="salta" href="#idea">Vai al contenuto</a>
+
+<header class="top">
+ <div class="largo">
+  <a class="marchio" href="#inizio"><img src="logo.webp" alt="" width="34" height="34">La rivoluzione silenziosa</a>
+  <button class="apri" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+  <nav class="menu" id="menu" aria-label="In questa pagina">
+   <a href="#come">Come si comincia</a>
+   <a href="#strumenti">Strumenti</a>
+   <a href="#materiali">Libro e video</a>
+   <a href="#leggi">Le dodici leggi</a>
+   <a href="#punto">A che punto siamo</a>
+   <a href="#contatti">Contatti</a>
+   <a class="solo-tel" href="https://larivoluzionesilenziosa.github.io/">Apri l’app Terra Libera</a>
+  </nav>
+ </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <g id="talpa">
+   <g fill="#3E322D"><path d="M120 117C120 89 142 73 168 73S212 87 216 103V117Z"/><path d="M202 95C216 91 232 93 240 99 234 106 218 108 206 107Z"/></g>
+   <ellipse cx="160" cy="85" rx="21" ry="5" fill="#5A4E49"/>
+   <circle cx="242" cy="100" r="7.5" fill="#E89C9C"/>
+   <circle cx="204" cy="91" r="3.3" fill="#140E0C"/><circle cx="205" cy="90" r="1.1" fill="#fff"/>
+   <g fill="#E7A992"><ellipse cx="148" cy="117" rx="16" ry="7"/><ellipse cx="188" cy="117" rx="16" ry="7"/></g>
+   <path d="M138 120v6M145 121v6M152 121v6M159 120v6M178 120v6M185 121v6M192 121v6M199 120v6" stroke="#F7EDE6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="germoglio">
+   <path d="M0 0V-33" stroke="#2E9E4F" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M0-27C-14-27-22-37-22-47-10-47 0-39 0-27Z" fill="#2E9E4F"/>
+   <path d="M0-29C10-41 24-45 34-43 28-31 16-27 0-27Z" fill="#4FBF6E"/>
+  </g>
+ </defs>
+</svg>
+
+<main id="inizio">
+
+<section class="hero" aria-label="La rivoluzione silenziosa">
+ <div class="largo testo">
+  <h1>La rivoluzione silenziosa</h1>
+  <p class="motto">Legale. Nonviolenta. <span>Fatta da tutti, un gesto alla volta.</span></p>
+  <div class="btns"><a class="btn verde" href="#come">Come si comincia</a><a class="btn vuoto" href="https://larivoluzionesilenziosa.github.io/">Apri l’app Terra Libera</a></div>
+ </div>
+ <svg class="scena tel" viewBox="0 -62 400 272" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una talpa sbuca dalla terra fra i germogli; sotto terra una galleria collega tre nuclei">
+  <path d="M-200 122H0C60 114 120 118 170 114S280 118 330 114 380 114 400 112H600V210H-200Z" fill="#6E4B37"/>
+  <path d="M0 122C60 114 120 118 170 114S280 118 330 114 380 114 400 112" fill="none" stroke="#8B6347" stroke-width="5"/>
+  <rect y="176" width="400" height="34" fill="#5A3D2D"/>
+  <path d="M-10 162C40 154 70 168 110 160S180 152 220 162 300 170 340 160 390 154 410 158" fill="none" stroke="#3B281D" stroke-width="12" stroke-linecap="round"/>
+  <path d="M126 160C132 146 136 134 140 122" fill="none" stroke="#3B281D" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#3B281D"><ellipse cx="100" cy="162" rx="17" ry="11"/><ellipse cx="220" cy="162" rx="17" ry="11"/><ellipse cx="350" cy="159" rx="17" ry="11"/></g>
+  <g fill="#E2B33C"><circle cx="100" cy="162" r="4.5"/><circle cx="220" cy="162" r="4.5"/><circle cx="350" cy="159" r="4.5"/></g>
+  <use href="#talpa"/>
+  <use href="#germoglio" transform="translate(44 119) scale(-.62 .62)"/>
+  <use href="#germoglio" transform="translate(84 119) scale(.34)"/>
+  <use href="#germoglio" transform="translate(300 115)"/>
+  <use href="#germoglio" transform="translate(362 114) scale(.55)"/>
+ </svg>
+ <svg class="scena pc" viewBox="0 0 2560 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una talpa sbuca dalla terra fra i germogli; sotto terra una galleria collega i nuclei">
+  <path id="suolo" d="M0 268C160 250 330 262 500 258S820 272 980 264 1180 254 1330 257 1560 268 1720 260 1960 250 2120 258 2400 270 2560 262V430H0Z" fill="#6E4B37"/>
+  <path d="M0 268C160 250 330 262 500 258S820 272 980 264 1180 254 1330 257 1560 268 1720 260 1960 250 2120 258 2400 270 2560 262" fill="none" stroke="#8B6347" stroke-width="10"/>
+  <rect y="376" width="2560" height="54" fill="#5A3D2D"/>
+  <path d="M-20 336C140 322 300 348 470 338S760 326 920 336 1160 350 1300 338 1520 324 1680 335 1960 352 2120 338 2420 322 2580 336" fill="none" stroke="#3B281D" stroke-width="22"/>
+  <path d="M1546 330C1562 306 1574 284 1584 264" fill="none" stroke="#3B281D" stroke-width="20" stroke-linecap="round"/>
+  <path d="M1930 344C1922 366 1910 386 1896 402" fill="none" stroke="#3B281D" stroke-width="18" stroke-linecap="round"/>
+  <g fill="#3B281D"><ellipse cx="400" cy="340" rx="32" ry="20"/><ellipse cx="1080" cy="343" rx="32" ry="20"/><ellipse cx="1400" cy="332" rx="32" ry="20"/><ellipse cx="1760" cy="340" rx="32" ry="20"/><ellipse cx="2160" cy="336" rx="32" ry="20"/></g>
+  <g fill="#E2B33C"><circle cx="400" cy="340" r="8.5"/><circle cx="1080" cy="343" r="8.5"/><circle cx="1400" cy="332" r="8.5"/><circle cx="1760" cy="340" r="8.5"/><circle cx="2160" cy="336" r="8.5"/></g>
+  <use href="#talpa" transform="translate(1262 26) scale(2.02)"/>
+  <use href="#germoglio" transform="translate(180 258) scale(1.5)"/>
+  <use href="#germoglio" transform="translate(470 259) scale(-1.1 1.1)"/>
+  <use href="#germoglio" transform="translate(660 262) scale(1.4)"/>
+  <use href="#germoglio" transform="translate(905 267) scale(-.8 .8)"/>
+  <use href="#germoglio" transform="translate(1190 257) scale(1.05)"/>
+  <use href="#germoglio" transform="translate(1392 259) scale(.62)"/>
+  <use href="#germoglio" transform="translate(1884 254) scale(1.75)"/>
+  <use href="#germoglio" transform="translate(1990 254) scale(-.9 .9)"/>
+  <use href="#germoglio" transform="translate(2230 262) scale(1.3)"/>
+  <use href="#germoglio" transform="translate(2440 266) scale(-1.1 1.1)"/>
+ </svg>
+ <div class="pozzo" aria-hidden="true"><div class="largo" style="height:100%"><i></i></div></div>
+</section>
+
+<section class="idea" id="idea" aria-labelledby="t-idea">
+ <div class="largo">
+  <h2 id="t-idea">L’idea, in tre frasi</h2>
+  <ul class="frasi">
+   <li><p>Il capitale vive ogni giorno della nostra collaborazione: il nostro tempo, i nostri acquisti, i nostri risparmi, la nostra casa, la nostra attenzione, il nostro consenso.</p></li>
+   <li><p>Proponiamo di ritirarla poco alla volta, tutti insieme, senza violenza e dentro la legge, e di spostarla verso ciò che non serve il profitto: cooperative, casse comuni, beni comuni, servizi pubblici.</p></li>
+   <li><p>Un gesto, da solo, non fa rumore; ma se lo fanno in tanti colpisce nel segno, e questa è la nostra scommessa.</p></li>
+  </ul>
+  <div class="patto">
+   <p>Il progetto è <strong>indipendente, legale e nonviolento</strong>. Non è di nessun partito e non è un’associazione: non ci sono tessere.</p>
+   <p><a href="https://larivoluzionesilenziosa.github.io/#leggi">Leggi il programma intero nell’app</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="sez" id="come" aria-labelledby="t-come">
+ <div class="largo">
+  <h2 id="t-come">Come si comincia</h2>
+  <p class="intro">Si comincia da un <strong>nucleo</strong>: un piccolo gruppo, da cinque a una trentina di persone, aperto a chiunque in città. Si incontra una volta al mese, fa la spesa insieme da chi produce e ha una cassa comune per aiutarsi. Può nascere in due modi.</p>
+  <div class="vie">
+   <div class="via">
+    <h3>In cinque persone</h3>
+    <p>Se intorno a te non c’è ancora niente, si parte da un tavolo.</p>
+    <ol class="passi">
+     <li><b>Trova quattro persone.</b><p>Con te fanno cinque, e bastano. Se non sai come dirlo, nel <a href="https://larivoluzionesilenziosa.github.io/diario.html">Diario</a> c’è un discorso già pronto: tocca «Discorsi».</p></li>
+     <li><b>Fate il primo incontro.</b><p>Ognuno dice, a turno, che cosa gli pesa di più: il tempo, i soldi, il lavoro, la paura.</p></li>
+     <li><b>Scegliete tre azioni da cominciare subito.</b><p>E una da costruire durante l’anno. Nell’app ce ne sono <a href="https://larivoluzionesilenziosa.github.io/#azioni">trentanove</a>.</p></li>
+     <li><b>Aprite la cassa comune.</b><p>Ognuno mette ogni mese una piccola cifra, secondo quello che ha. Aiuta chi perde il lavoro o ha una spesa imprevista. Due firme per pagare, conti visibili a tutti.</p></li>
+     <li><b>Rivedetevi ogni mese.</b><p>Il cerchio, i conti, le decisioni, la festa.</p></li>
+    </ol>
+   </div>
+   <div class="via">
+    <h3>Con un GAS che c’è già</h3>
+    <p>Un GAS è un gruppo di acquisto solidale: famiglie che comprano insieme, direttamente da chi produce.</p>
+    <ol class="passi">
+     <li><b>Cerca un GAS nella tua città.</b><p>Nell’app trovi <a href="https://larivoluzionesilenziosa.github.io/#terra-gas">le ricerche già pronte</a>.</p></li>
+     <li><b>Vai a una distribuzione.</b><p>Guarda come funziona e chiedi le quote, le regole, i turni.</p></li>
+     <li><b>Entra facendo la tua parte.</b><p>Prima i turni, poi gli ordini: così ti conoscono al lavoro.</p></li>
+     <li><b>Proponi il nucleo.</b><p>Con chi ci sta, alla spesa insieme aggiungete l’incontro del mese e la cassa comune.</p></li>
+    </ol>
+   </div>
+  </div>
+  <div class="incontro">
+   <span class="curva" aria-hidden="true"></span>
+   <div class="camera">
+    <h3>Da qui la strada è la stessa</h3>
+    <p>Il Diario vi accompagna mese per mese: a che punto siete, che cosa viene dopo, a chi rivolgersi.</p>
+    <div class="btns"><a class="btn" href="https://larivoluzionesilenziosa.github.io/diario.html">Apri il Diario</a></div>
+   </div>
+  </div>
+  <div class="regole">
+   <p><strong>Per aprire un nucleo non serve il permesso di nessuno.</strong> Non ci sono capi: i ruoli girano. Nessuna tessera, nessuna promessa di guadagno, tutto alla luce del sole.</p>
+   <p><a href="https://larivoluzionesilenziosa.github.io/#nucleo">Come funziona un nucleo, nell’app</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="sez" id="strumenti" aria-labelledby="t-strumenti">
+ <div class="largo">
+  <h2 id="t-strumenti">Gli strumenti</h2>
+  <p class="intro">Sono gratis, senza account e senza pubblicità. Quello che scrivi resta sul tuo telefono o computer.</p>
+  <div class="porte">
+   <a class="porta verde" href="https://larivoluzionesilenziosa.github.io/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13C7 13 5 10 5 6c4 0 7 2 7 7z"/><path d="M12 11c0-4 3-6 7-6 0 4-2 7-7 7"/><path d="M4 21h16"/></svg>
+    <h3>Terra Libera</h3>
+    <p>L’app del progetto: le trentanove azioni, gli strumenti per il nucleo e le ricerche pronte per trovare nella tua città GAS, cooperative, sindacati, riparatori. Dopo la prima volta funziona anche senza rete.</p>
+    <p class="che">Apri l’app</p>
+   </a>
+   <a class="porta" href="https://larivoluzionesilenziosa.github.io/diario.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 11.5h4"/></svg>
+    <h3>Diario</h3>
+    <p>Il Diario della Rivoluzione silenziosa: la guida, mese per mese, per costruire una rete nella vostra città. I numeri li scrivete voi; il Diario dice qual è il passo dopo.</p>
+    <p class="che">Apri il Diario</p>
+   </a>
+   <a class="porta attesa" id="cose-libere">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7c-2.5 0-4.5-1-4.5-2.6C7.5 2.6 11 2.6 12 7zM12 7c2.500 0 4.500-1 4.500-2.600C16.500 2.600 13 2.600 12 7z"/></svg>
+    <h3>Cose libere</h3>
+    <p>Per regalare quello che non ti serve più: prepari l’annuncio sul telefono e lo mandi a chi vuoi tu. E trovi chi raccoglie vestiti, mobili, libri, cibo.</p>
+    <p class="che">In arrivo: non è ancora online.</p>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="sez" id="materiali" aria-labelledby="t-materiali">
+ <div class="largo">
+  <h2 id="t-materiali">Libro, video e volantino</h2>
+  <p class="intro">Tutto gratis, da leggere, guardare e passare a chi vuoi.</p>
+  <div class="cose">
+   <div class="gruppo">
+    <h3>Il libro</h3>
+    <div class="foglio">
+     <a href="https://larivoluzionesilenziosa.github.io/La-rivoluzione-silenziosa-libro.pdf"><img src="libro.webp" width="520" height="736" loading="lazy" alt="Apri il libro «La rivoluzione silenziosa»"></a>
+     <p>Un PDF di settanta pagine, in parole semplici: le idee, gli strumenti, il Diario e una simulazione con i dati dell’Italia di oggi.</p>
+     <div class="btns"><a class="btn" href="https://larivoluzionesilenziosa.github.io/La-rivoluzione-silenziosa-libro.pdf" download>Scarica il libro</a></div>
+    </div>
+   </div>
+   <div class="gruppo">
+    <h3>I video</h3>
+    <div class="video">
+     <a href="https://www.youtube.com/watch?v=k_mLCx09fYw" target="_blank" rel="noopener noreferrer"><span class="quadro"><img src="video-1.webp" width="800" height="450" loading="lazy" alt=""><span class="guarda"><strong>Guarda</strong> 2:39</span></span><b>La rivoluzione silenziosa, in meno di tre minuti</b></a>
+     <a href="https://www.youtube.com/watch?v=E_5w-MOTem0" target="_blank" rel="noopener noreferrer"><span class="quadro"><img src="video-2.webp" width="800" height="450" loading="lazy" alt=""><span class="guarda"><strong>Guarda</strong> 5:47</span></span><b>Le dodici leggi, spiegate una per una</b></a>
+     <p class="piccolo" style="margin:0">I video si aprono su YouTube.</p>
+    </div>
+   </div>
+   <div class="gruppo">
+    <h3>Il volantino</h3>
+    <div class="foglio">
+     <a href="La-rivoluzione-silenziosa-volantino.pdf"><img src="volantino.webp" width="520" height="736" loading="lazy" alt="Apri il volantino «Che cos’è un nucleo»"></a>
+     <p>Un PDF da stampare su un foglio A4, fronte e retro: davanti il nucleo, dietro il GAS. C’è lo spazio per scrivere a mano dove vi trovate.</p>
+     <div class="btns"><a class="btn" href="La-rivoluzione-silenziosa-volantino.pdf" download>Scarica il volantino</a></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sez" id="leggi" aria-labelledby="t-leggi">
+ <div class="largo">
+  <h2 id="t-leggi">Le dodici leggi che chiediamo</h2>
+  <p class="intro">Molte cose si cambiano con i gesti di ogni giorno. Altre, solo con una legge. Sosteniamo chiunque, di qualunque partito, si impegni per iscritto su queste.</p>
+  <ol class="leggi">
+   <li><h3>Il tempo</h3><p>Verso le 32 ore a settimana con lo stesso stipendio, per tappe. E il diritto alla disconnessione per tutti: finito l’orario, niente messaggi di lavoro.</p></li>
+   <li><h3>Il salario</h3><p>Una paga oraria minima fissata per legge, accanto ai contratti collettivi.</p></li>
+   <li><h3>L’azienda a chi ci lavora</h3><p>Se l’azienda chiude, va all’estero o viene venduta, la cooperativa dei suoi dipendenti ha la precedenza per rilevarla. Più fondi alla legge Marcora, che aiuta a farlo.</p></li>
+   <li><h3>Decidere insieme</h3><p>Nelle grandi imprese la partecipazione dei lavoratori alle decisioni diventa obbligatoria.</p></li>
+   <li><h3>Cose che durano</h3><p>Il diritto alla riparazione fatto rispettare. L’obsolescenza programmata, cioè fare prodotti che si rompono presto apposta, diventa reato. Meno tasse sulle riparazioni.</p></li>
+   <li><h3>Meno pubblicità</h3><p>Niente pubblicità rivolta ai bambini. Spazi pubblici liberi dai cartelloni. Più forza al divieto di pubblicità costruita sui dati dei minori.</p></li>
+   <li><h3>La casa</h3><p>Più case pubbliche, e più cooperative in cui la casa resta di tutti i soci. Edifici pubblici vuoti affidati a cooperative di abitanti. Regole sugli affitti brevi dove mancano le case.</p></li>
+   <li><h3>L’energia</h3><p>Il sostegno alle comunità energetiche oltre il 2027, e più semplice. Reti e servizi affidati a comunità di utenti.</p></li>
+   <li><h3>Servizi per tutti</h3><p>Sanità, scuola, nidi, trasporto locale, biblioteche: gratuiti o quasi, e di qualità.</p></li>
+   <li><h3>Le tasse</h3><p>Meno peso sul lavoro, più sulle rendite e sui grandi patrimoni.</p></li>
+   <li><h3>Gli appalti pubblici</h3><p>Gare che premiano cooperative, imprese sociali, filiere corte e contratti giusti.</p></li>
+   <li><h3>Il credito</h3><p>Una banca pubblica per i beni comuni, e garanzie pubbliche per cooperative, aziende rilevate dai lavoratori e comunità energetiche.</p></li>
+  </ol>
+  <p class="dopo">Alcune sono molto discusse, come il salario minimo per legge, le tasse sui patrimoni e i limiti alla pubblicità. Nell’app trovi il testo completo con le fonti, e le obiezioni più forti al programma con le nostre risposte.</p>
+  <div class="btns"><a class="btn" href="https://larivoluzionesilenziosa.github.io/#a36">Leggi il testo completo</a><a class="btn vuoto" href="https://larivoluzionesilenziosa.github.io/#obiezioni">Leggi le obiezioni</a></div>
+ </div>
+</section>
+
+<section class="punto" id="punto" aria-labelledby="t-punto">
+ <div class="largo">
+  <h2 id="t-punto">A che punto siamo</h2>
+  <p class="intro">All’inizio. Il programma è di novembre 2026, l’app, il Diario e il libro sono di dicembre.</p>
+  <div class="stato">
+   <div><h3>Quanti nuclei ci sono? Non lo sappiamo.</h3><p>Il progetto è aperto a tutti, e chi apre un nucleo non è obbligato a farcelo sapere. Forse ce n’è già qualcuno, forse nessuno. Per questo qui non trovi numeri, adesioni o testimonianze: non ne abbiamo, e non ce li inventiamo.</p></div>
+   <div><h3>Che cosa c’è già</h3><p>Il programma, l’app, il Diario, il libro, i video e il volantino. Li puoi usare da oggi.</p></div>
+   <div><h3>Che cosa resta da dimostrare</h3><p>Che funzioni con persone vere. Le prove del libro sono simulazioni: calcoli, non risultati. E dicono che serve tempo: una generazione, non pochi mesi.</p></div>
+  </div>
+  <p class="dopo">Se apri un nucleo e ti va di raccontarci com’è andata, anche male, <a href="#contatti">scrivici</a>.</p>
+  <p class="piccolo">Aggiornato il 22 dicembre 2026.</p>
+ </div>
+</section>
+
+<section class="sez" id="contatti" aria-labelledby="t-contatti">
+ <div class="largo">
+  <h2 id="t-contatti">Contatti</h2>
+  <p class="intro">Per una domanda, per raccontarci un nucleo, o per dirci che cosa non ti convince.</p>
+  <div class="contatti">
+   <div><h3>Email</h3><p class="ind" id="ind">terraliberapp@tiscali.it</p>
+    <div class="btns"><a class="btn" href="mailto:terraliberapp@tiscali.it">Scrivi un’email</a><button class="btn vuoto" type="button" id="copia" hidden>Copia l’indirizzo</button></div><span class="sr" role="status" id="esito"></span></div>
+   <div><h3>Facebook</h3><p>La pagina «Rivoluzione Silenziosa».</p>
+    <div class="btns"><a class="btn" href="https://www.facebook.com/profile.php?id=61596921638078" target="_blank" rel="noopener noreferrer">Apri la pagina Facebook</a></div></div>
+   <div><h3>YouTube</h3><p>Il canale con i video del progetto.</p>
+    <div class="btns"><a class="btn vuoto" href="https://www.youtube.com/@CQG-w9y" target="_blank" rel="noopener noreferrer">Apri il canale</a></div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="fondo">
+ <svg viewBox="0 0 2560 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path d="M0 74C200 62 420 78 640 70S1060 60 1280 70 1700 80 1920 70 2360 62 2560 72V96H0Z" fill="#5A3D2D"/>
+  <path d="M0 74C200 62 420 78 640 70S1060 60 1280 70 1700 80 1920 70 2360 62 2560 72" fill="none" stroke="#8B6347" stroke-width="6"/>
+  <use href="#germoglio" transform="translate(860 68) scale(.9)"/><use href="#germoglio" transform="translate(1130 68) scale(-.6 .6)"/><use href="#germoglio" transform="translate(1210 68) scale(1.15)"/><use href="#germoglio" transform="translate(1390 73) scale(.7)"/><use href="#germoglio" transform="translate(1600 75) scale(-1 1)"/><use href="#germoglio" transform="translate(1780 74) scale(.8)"/><use href="#germoglio" transform="translate(420 74)"/><use href="#germoglio" transform="translate(2150 66) scale(1.1)"/>
+ </svg>
+ <div class="giu">
+  <div class="largo">
+   <p class="chiusa">Non fa rumore. Ma se lo fanno in tanti, colpisce nel segno.</p>
+   <div class="note">
+    <p>Tutto quello che il progetto propone è legale e nonviolento. Dove ci sono di mezzo soldi, contratti, debiti o salute indichiamo direzioni, non consigli personali: prima di decidere, parlane con un sindacato, un patronato, un consulente indipendente o un medico.</p>
+    <p>Questo sito non usa cookie, non fa statistiche, non ha moduli e non raccoglie dati. Lo ospita GitHub, che come ogni servizio del genere può registrare dati tecnici, per esempio l’indirizzo IP. YouTube, Facebook e Google Maps si aprono solo se li tocchi, e seguono le loro regole.</p>
+    <p>Caratteri: Anton e Lexend, con licenza SIL Open Font License 1.1.</p>
+   </div>
+  </div>
+ </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+
+  // Il menu del telefono
+  const apri = $('.apri'), menu = $('#menu');
+  apri.hidden = false;
+  const stato = v => { menu.classList.toggle('aperto', v); apri.setAttribute('aria-expanded', v); apri.textContent = v ? 'Chiudi' : 'Menu'; };
+  apri.addEventListener('click', () => stato(!menu.classList.contains('aperto')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) stato(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aperto')) { stato(false); apri.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) stato(false); });
+
+  // Copia dell'indirizzo email
+  const copia = $('#copia');
+  copia.hidden = false;
+  copia.addEventListener('click', async () => {
+    let esito = 'Indirizzo copiato';
+    try { await navigator.clipboard.writeText($('#ind').textContent); }
+    catch (e) { getSelection().selectAllChildren($('#ind')); esito = 'Ora puoi copiarlo'; }
+    copia.textContent = $('#esito').textContent = esito;
+    setTimeout(() => { copia.textContent = 'Copia l’indirizzo'; $('#esito').textContent = ''; }, 3000);
+  });
+
+  // Cose libere: il collegamento si accende da solo, appena la pagina /cose-libere/ è online
+  if (/^https?:$/.test(location.protocol)) fetch('/cose-libere/manifest.webmanifest', {cache: 'no-store'})
+    .then(r => r.ok ? r.json() : null)
+    .then(m => {
+      if (!m || !/^Cose libere/.test(m.name)) return;
+      const p = $('#cose-libere');
+      p.href = '/cose-libere/';
+      p.classList.remove('attesa');
+      p.querySelector('.che').textContent = 'Apri Cose libere';
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
