@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La rivoluzione silenziosa · legale, nonviolenta, fatta da tutti</title>
-<meta name="description" content="Il progetto in una pagina: l’idea in tre frasi, come si comincia in cinque persone o con un GAS, l’app Terra Libera, il Diario, il libro gratis, i video, il volantino e le dodici leggi.">
+<meta name="description" content="Il progetto in una pagina: l’idea in tre frasi, come si comincia in cinque persone o con un GAS, l’app Terra Libera, il Diario, il libro gratis, i video, il volantino, il corso per facilitatori e le dodici leggi.">
 <meta name="theme-color" content="#2B1D16">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="La rivoluzione silenziosa">
 <meta property="og:title" content="La rivoluzione silenziosa">
-<meta property="og:description" content="Legale. Nonviolenta. Fatta da tutti, un gesto alla volta. Come si comincia, gli strumenti gratuiti, il libro, i video, il volantino.">
+<meta property="og:description" content="Legale. Nonviolenta. Fatta da tutti, un gesto alla volta. Come si comincia, gli strumenti gratuiti, il libro, i video, il volantino, il corso per facilitatori.">
 <meta property="og:url" content="https://larivoluzionesilenziosa.github.io/progetto/">
 <meta property="og:image" content="https://larivoluzionesilenziosa.github.io/progetto/anteprima.png">
 <meta property="og:image:width" content="1200">
@@ -65,12 +65,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .apri{min-height:44px;padding:0 10px;margin-right:-10px;border:0;border-radius:10px;background:none;color:inherit;font:700 15px/1 Lex,system-ui,sans-serif;cursor:pointer}
 @media (max-width:359px){.marchio{font-size:18px;gap:8px}}
 .menu a{color:inherit;text-decoration:none}
-@media (max-width:1019px){
+@media (max-width:1079px){
  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--top);padding:0 16px 14px;box-shadow:0 18px 30px rgba(20,12,8,.35)}
  .menu.aperto{display:block}
  .menu a{display:flex;align-items:center;min-height:50px;border-top:1px solid rgba(255,255,255,.14)}
 }
-@media (min-width:1020px){
+@media (min-width:1080px){
  .apri,.menu .solo-tel{display:none}
  .menu{display:flex;margin-right:-10px}
  .menu a{padding:10px;border-radius:10px;font-size:15px}
@@ -160,7 +160,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .porta.attesa .che{text-decoration:none;color:var(--ink2)}
 @media (min-width:900px){.porte{grid-template-columns:repeat(3,1fr);gap:18px}.porta{grid-template-rows:auto 1fr auto}}
 
-/* libro, video, volantino */
+/* libro, video, volantino, corso */
 .cose{display:grid;gap:36px;margin-top:28px}
 .foglio{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:6px 18px;align-items:start}
 .foglio>a{grid-row:1/4}
@@ -184,6 +184,10 @@ ul,ol{margin:0;padding:0;list-style:none}
  .foglio p{margin-top:.9em}
  .foglio>a{display:block}
 }
+/* il corso: su schermo largo una riga intera, con la copertina larga come quella del libro */
+.corso .foglio>a{grid-row:auto}
+@media (max-width:559px){.corso .detto{display:contents}.corso .detto>*+*{grid-column:1/-1}}
+@media (min-width:900px){.corso{grid-column:1/-1}.corso .foglio{display:grid;grid-template-columns:calc((100% - 88px)/3.45) 1fr;gap:44px;align-items:center}.corso .detto{max-width:42em}}
 
 /* le dodici leggi */
 .leggi{counter-reset:l;display:grid;column-gap:44px;margin-top:24px}
@@ -228,7 +232,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <nav class="menu" id="menu" aria-label="In questa pagina">
    <a href="#come">Come si comincia</a>
    <a href="#strumenti">Strumenti</a>
-   <a href="#materiali">Libro e video</a>
+   <a href="#materiali">Libro, video, corso</a>
    <a href="#leggi">Le dodici leggi</a>
    <a href="#punto">A che punto siamo</a>
    <a href="#contatti">Contatti</a>
@@ -387,8 +391,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 <section class="sez" id="materiali" aria-labelledby="t-materiali">
  <div class="largo">
-  <h2 id="t-materiali">Libro, video e volantino</h2>
-  <p class="intro">Tutto gratis, da leggere, guardare e passare a chi vuoi.</p>
+  <h2 id="t-materiali">Libro, video, volantino e corso</h2>
+  <p class="intro">Tutto gratis, da leggere, guardare, studiare e passare a chi vuoi.</p>
   <div class="cose">
    <div class="gruppo">
     <h3>Il libro</h3>
@@ -412,6 +416,17 @@ ul,ol{margin:0;padding:0;list-style:none}
      <a href="La-rivoluzione-silenziosa-volantino.pdf"><img src="volantino.webp" width="520" height="736" loading="lazy" alt="Apri il volantino «Che cos’è un nucleo»"></a>
      <p>Un PDF da stampare su un foglio A4, fronte e retro: davanti il nucleo, dietro il GAS. C’è lo spazio per scrivere a mano dove vi trovate.</p>
      <div class="btns"><a class="btn" href="La-rivoluzione-silenziosa-volantino.pdf" download>Scarica il volantino</a></div>
+    </div>
+   </div>
+   <div class="gruppo corso" id="corso">
+    <h3>Il corso per facilitatori</h3>
+    <div class="foglio">
+     <a href="La-rivoluzione-silenziosa-corso-facilitatori.pdf"><img src="corso.webp" width="520" height="736" loading="lazy" alt="Apri il corso per i facilitatori"></a>
+     <div class="detto">
+      <p>Il facilitatore aiuta un nucleo a nascere, e poi lo lascia camminare: non è un capo. Questo corso ti prepara a farlo.</p>
+      <p>È un PDF di 216 pagine, da studiare da soli. Ha trentotto fascicoli, di un’ora circa: le idee, le azioni, l’incontro del mese, la cassa comune, i numeri, le obiezioni. In ognuno ci sono dieci domande con le risposte, e poche frasi per spiegarlo a voce. Non serve sapere niente prima.</p>
+      <div class="btns"><a class="btn" href="La-rivoluzione-silenziosa-corso-facilitatori.pdf" download>Scarica il corso</a></div>
+     </div>
     </div>
    </div>
   </div>
@@ -444,13 +459,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 <section class="punto" id="punto" aria-labelledby="t-punto">
  <div class="largo">
   <h2 id="t-punto">A che punto siamo</h2>
-  <p class="intro">All’inizio. Il programma è di novembre 2026, l’app, il Diario e il libro sono di dicembre.</p>
+  <p class="intro">All’inizio. Il programma è di novembre 2026, l’app, il Diario, il libro e il corso sono di dicembre.</p>
   <div class="stato">
    <div><h3>Quanti nuclei ci sono? Non lo sappiamo.</h3><p>Il progetto è aperto a tutti, e chi apre un nucleo non è obbligato a farcelo sapere. Forse ce n’è già qualcuno, forse nessuno. Per questo qui non trovi numeri, adesioni o testimonianze: non ne abbiamo, e non ce li inventiamo.</p></div>
-   <div><h3>Che cosa c’è già</h3><p>Il programma, l’app, il Diario, il libro, i video e il volantino. Li puoi usare da oggi.</p></div>
+   <div><h3>Che cosa c’è già</h3><p>Il programma, l’app, il Diario, il libro, i video, il volantino e il corso per facilitatori. Li puoi usare da oggi.</p></div>
   </div>
   <p class="dopo">Se apri un nucleo e ti va di raccontarci com’è andata, anche male, <a href="#contatti">scrivici</a>.</p>
-  <p class="piccolo">Aggiornato il 22 dicembre 2026.</p>
+  <p class="piccolo">Aggiornato il 23 dicembre 2026.</p>
  </div>
 </section>
 
